@@ -1,0 +1,17 @@
+Behavioural signal chain with all four controlled sources
+VIN in 0 SIN(0 1 100k)
+RIN in 0 1k
+E1 e1 0 in 0 -3.5
+R1 e1 n1 2k
+VSENSE n1 n2 0
+R2 n2 0 1k
+F1 0 f1 VSENSE 4
+RF f1 0 1.5k
+G1 g1 0 f1 0 2m
+RG g1 0 820
+H1 h1 0 VSENSE -800
+RH h1 h2 100
+CH h2 0 2n
+.tran 50n 30u
+.print tran v(e1) v(f1) v(g1) v(h2) i(vsense)
+.end

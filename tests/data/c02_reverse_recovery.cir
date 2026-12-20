@@ -1,0 +1,10 @@
+Diode reverse recovery in a half-wave rectifier
+VS src 0 SIN(0 15 50k)
+RS src a 10
+D1 a k DSLOW
+CL k 0 2.2u
+RL k 0 220
+.model DSLOW D(IS=1e-11 N=1.8 RS=0.05 CJO=60p VJ=0.7 M=0.4 TT=2u)
+.tran 0.2u 60u
+.print tran v(k) i(vs) v(a,k)
+.end

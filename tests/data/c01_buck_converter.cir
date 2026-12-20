@@ -1,0 +1,16 @@
+Synchronous-free buck converter, 12 V to about 5 V
+* power stage: NMOS high-side switch driven by a floating gate source, freewheel diode
+VIN vin 0 DC 12
+VG gate sw PULSE(0 10 0 20n 20n 2.2u 5u)
+M1 vin gate sw sw NPOW W=20m L=2u
+D1 0 sw DFW
+L1 sw out 22u IC=0
+C1 out 0 47u IC=0
+* 4.7M is a current-sense shunt of 4.7 milliohm, not 4.7 megohm
+RSENSE out load 4.7M
+RLOAD load 0 4.7
+.model NPOW NMOS(LEVEL=1 VTO=2.1 KP=60u LAMBDA=0.002)
+.model DFW D(IS=2e-9 N=1.3 RS=15m CJO=200p TT=40n)
+.tran 50n 60u uic
+.print tran v(out) v(sw) v(out,load)
+.end

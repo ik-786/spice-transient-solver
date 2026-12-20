@@ -1,0 +1,18 @@
+Three-stage CMOS inverter chain with body effect
+.param vdd=3.3 wn=1.5u wp={2.5*wn}
+VDD vdd 0 {vdd}
+VIN in 0 PULSE(0 {vdd} 2n 0.5n 0.5n 8n 20n)
+XINV1 in o1 vdd INV
+XINV2 o1 o2 vdd INV
+XINV3 o2 o3 vdd INV
+C3 o3 0 100f
+.subckt INV a y vp
+MP y a vp vp PCH W={wp} L=0.35u
+MN y a 0 0 NCH W={wn} L=0.35u
+CW y 0 25f
+.ends INV
+.model NCH NMOS(LEVEL=1 VTO=0.55 KP=170u GAMMA=0.58 PHI=0.8 LAMBDA=0.06)
+.model PCH PMOS(LEVEL=1 VTO=-0.7 KP=60u GAMMA=0.45 PHI=0.8 LAMBDA=0.08)
+.tran 0.1n 45n
+.print tran v(o1) v(o3) i(vdd)
+.end

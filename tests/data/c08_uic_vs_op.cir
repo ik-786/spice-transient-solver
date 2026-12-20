@@ -1,0 +1,14 @@
+Two identical tanks: one starts from initial conditions, one from its operating point
+.param lval=33u cval=10n
+VB b 0 DC 2
+R1 b x 1k
+L1 x y {lval} IC=-15m
+C1 y 0 {cval} IC=3
+R2 y 0 10k
+I2 0 z DC 1m
+L2 z w {lval} IC=0
+C2 w 0 {cval} IC=-1
+R3 w 0 2k
+.tran 20n 20u uic
+.print tran v(y) v(w) i(vb)
+.end

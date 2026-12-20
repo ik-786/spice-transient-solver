@@ -1,0 +1,15 @@
+PMOS pass-element regulator with a behavioural error amplifier and load step
+VIN vin 0 PWL(0 0 2u 6 30u 6 32u 4.5)
+VREF ref 0 1.2
+EAMP gx 0 fb ref 8
+RGX gx g 10k
+CG g 0 20p
+MP out g vin vin PPASS W=8m L=1u
+R1 out fb 30k
+R2 fb 0 10k
+CO out 0 1u
+ILOAD out 0 PULSE(10m 150m 15u 0.5u 0.5u 10u 100u)
+.model PPASS PMOS(LEVEL=1 VTO=-1.1 KP=25u GAMMA=0.4 PHI=0.7 LAMBDA=0.02)
+.tran 50n 40u
+.print tran v(out) v(g) i(vin)
+.end

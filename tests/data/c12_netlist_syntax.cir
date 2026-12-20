@@ -1,0 +1,14 @@
+Netlist syntax: continuations, comments, case and units
+* full-line comment
+vsupply   VCC 0   dc   5V     ; inline comment
+Rpu VCC   node1
++ 4.7Kohm
+c1 NODE1 0 0.1UF $ comment after a dollar
+RLOAD node1 0 10KOHM
+V2 drive 0 PULSE( 0 5 10U 1u 1U 40u 100u )
+Rb drive node1 22k
+L1 node1 tap 1MH
+Rtap tap 0 2MEG
+.TRAN 1u 200u
+.PRINT TRAN V(NODE1) V(TAP) I(VSUPPLY)
+.END

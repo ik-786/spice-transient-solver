@@ -1,0 +1,10 @@
+Band-pass RLC excited by a delayed, damped sine with a phase offset
+V1 in 0 SIN(0.5 2 200k 3u 4e4 60)
+R1 in a 50
+L1 a b 100u
+C1 b c 6.8n
+R2 c 0 220
+C2 c 0 1n
+.tran 25n 25u
+.print tran v(c) i(v1)
+.end

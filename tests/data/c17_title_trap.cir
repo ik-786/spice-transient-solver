@@ -1,0 +1,8 @@
+R1 in out 10k
+* the first line of a netlist is its title, even when it reads like a component
+V1 in 0 PULSE(0 2 0 10n 10n 1u 2u)
+R1 in out 1k
+C1 out 0 470p
+.tran 10n 4u
+.print tran v(out)
+.end

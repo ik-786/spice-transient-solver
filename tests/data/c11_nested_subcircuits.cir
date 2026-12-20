@@ -1,0 +1,19 @@
+Nested subcircuits whose internal node names clash with top-level nodes
+V1 in 0 PULSE(0 1 0.2u 10n 10n 1u 3u)
+X1 in mid STAGE
+X2 mid out STAGE
+* a top-level node also called "n"
+RTOP out n 1k
+CTOP n 0 1n
+.subckt STAGE a b
+XR a n RCSEC
+R2 n b 500
+.ends STAGE
+.subckt RCSEC p q
+R1 p n 1k
+C1 n 0 220p
+R3 n q 100
+.ends RCSEC
+.tran 10n 6u
+.print tran v(mid) v(out) v(n)
+.end

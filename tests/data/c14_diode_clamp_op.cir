@@ -1,0 +1,13 @@
+Diode clamp and limiter: the operating point needs junction voltage limiting
+VB b 0 DC 25
+R1 b a 100
+D1 a c DZ
+D2 c 0 DZ
+D3 a 0 DZ
+VIN in 0 SIN(0 10 20k 0 0 0)
+R2 in a 1k
+C1 a 0 100n
+.model DZ D(IS=1e-15 N=1 RS=1 CJO=5p)
+.tran 0.5u 200u
+.print tran v(a) v(c) i(vb)
+.end

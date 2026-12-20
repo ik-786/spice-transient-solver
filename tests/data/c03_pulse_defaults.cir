@@ -1,0 +1,13 @@
+RC network driven by pulses that leave out their optional fields
+V1 a 0 PULSE(0 5 1u)
+R1 a b 2.2k
+C1 b 0 680p
+V2 c 0 PULSE(-1 1 0.5u 0 0 1.5u)
+R2 c d 1k
+C2 d 0 330p
+I3 0 e PULSE(0 2m 0 100n)
+R3 e 0 1.2k
+C3 e 0 1n
+.tran 20n 6u
+.print tran v(b) v(d) v(e)
+.end

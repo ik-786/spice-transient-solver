@@ -1,0 +1,14 @@
+Flyback-style coupled inductor pair with a reversed winding
+V1 in 0 PULSE(0 10 0 50n 50n 4u 10u)
+R1 in p 0.5
+LP p 0 50u
+LS 0 s 200u
+RSN s 0 2.2k
+KPS LP LS 0.98
+DS s out DR
+CO out 0 1u
+RO out 0 1k
+.model DR D(IS=1e-12 N=1.2 RS=0.2 CJO=20p)
+.tran 20n 40u
+.print tran v(out) v(s) i(v1)
+.end

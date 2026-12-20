@@ -1,0 +1,13 @@
+NMOS current mirror with channel-length modulation and a stepped load
+VDD vdd 0 5
+IREF vdd g DC 100u
+M1 g g 0 0 NM W=10u L=2u
+M2 d g 0 0 NM W=40u L=2u
+RD vdd d 14k
+VSTEP s 0 PWL(0 0 2u 0 2.5u 3 6u 3 6.5u 0)
+RS s d 20k
+CD d 0 1p
+.model NM NMOS(LEVEL=1 VTO=0.8 KP=80u GAMMA=0.3 PHI=0.65 LAMBDA=0.12)
+.tran 20n 10u
+.print tran v(g) v(d) i(vdd)
+.end
