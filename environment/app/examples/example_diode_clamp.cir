@@ -1,0 +1,11 @@
+Example: RC low-pass with a diode clamp
+VIN in 0 PULSE(0 5 1u 0.2u 0.2u 3u 8u)
+R1 in a 1k
+C1 a 0 1n
+D1 a clamp DCL
+VCL clamp 0 DC 2.5
+R2 a 0 47k
+.model DCL D(IS=1e-14 N=1.1 RS=5 CJO=3p)
+.tran 20n 12u
+.print tran v(a) i(vcl)
+.end

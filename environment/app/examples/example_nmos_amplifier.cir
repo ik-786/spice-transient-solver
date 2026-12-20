@@ -1,0 +1,10 @@
+Example: NMOS common-source stage with a resistive load
+VDD vdd 0 5
+VG g 0 SIN(1.5 0.4 100k)
+RD vdd d 10k
+M1 d g 0 0 NX W=10u L=1u
+CL d 0 2p
+.model NX NMOS(LEVEL=1 VTO=0.9 KP=100u LAMBDA=0.02)
+.tran 0.1u 30u
+.print tran v(d) i(vdd)
+.end
