@@ -1,0 +1,13 @@
+Second-order Sallen-Key style filter sized from parameter expressions
+.param fc=50k cval=2.2n q=0.8 r={1/(6.283185307*fc*cval)}
+.param ca={2*q*cval} cb={cval/(2*q)}
+V1 in 0 PULSE(0 1 1u 50n 50n 15u 30u)
+R1 in a {r}
+R2 a b {r}
+C1 a out {ca}
+C2 b 0 {cb}
+EBUF out 0 b 0 1
+RL out 0 10k
+.tran 50n 25u
+.print tran v(out) v(a)
+.end

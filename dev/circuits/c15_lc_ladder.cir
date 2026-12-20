@@ -1,0 +1,12 @@
+Fifth-order LC ladder low-pass filter step response
+V1 in 0 PULSE(0 1 0.1u 5n 5n 20u 40u)
+RS in a 50
+C1 a 0 3.18n
+L2 a b 7.96u
+C3 b 0 6.37n
+L4 b c 7.96u
+C5 c 0 3.18n
+RL c 0 50
+.tran 10n 6u
+.print tran v(c) v(b) i(v1)
+.end

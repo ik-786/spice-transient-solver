@@ -1,0 +1,12 @@
+Current sources and the sign of a source current
+I1 a 0 DC 2m
+R1 a 0 1k
+I2 0 b PWL(0 0 1u 3m 2u -1m)
+R2 b 0 2k
+C2 b 0 500p
+V3 c 0 DC 3
+R3 c d 1k
+V4 d 0 PULSE(0 6 0.5u 0.1u 0.1u 1u 2u)
+.tran 10n 3u
+.print tran v(a) v(b) i(v3) i(v4)
+.end

@@ -1,0 +1,10 @@
+Charge pump test bench: EXP and PWL stimuli into RC loads
+V1 a 0 EXP(-1 4 0.4u 0.3u 2.5u 0.7u)
+R1 a b 330
+C1 b 0 2.2n
+V2 c 0 PWL(0.5u 1.5 1u 3 1.2u 3 1.25u -2 2.5u -2 3u 1)
+R2 c d 470
+C2 d 0 1n
+.tran 10n 5u
+.print tran v(b) v(d)
+.end

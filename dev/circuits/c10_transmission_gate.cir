@@ -1,0 +1,14 @@
+CMOS transmission gate sampling a ramp: source and drain swap roles
+VDD vdd 0 3
+VCK ck 0 PULSE(0 3 1n 0.2n 0.2n 6n 14n)
+VCKB ckb 0 PULSE(3 0 1n 0.2n 0.2n 6n 14n)
+VIN in 0 PWL(0 2.8 30n 0.2)
+MN in ck hold 0 NT W=2u L=0.5u
+MP in ckb hold vdd PT W=4u L=0.5u
+CH hold 0 200f
+RL hold 0 200k
+.model NT NMOS(LEVEL=1 VTO=0.6 KP=120u GAMMA=0.5 PHI=0.7 LAMBDA=0.05)
+.model PT PMOS(LEVEL=1 VTO=-0.65 KP=45u GAMMA=0.5 PHI=0.7 LAMBDA=0.05)
+.tran 0.1n 30n
+.print tran v(hold) i(vin)
+.end
